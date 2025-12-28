@@ -1,15 +1,21 @@
 use crate::parser::tokens::Token;
 
+/// Reads and holds relevant data for `TokenIterator/ParseCtx`
+pub trait TokenReader {
+    type Data;
+
+    fn get_ctx(&self) -> impl ParseCtx;
+}
+
 pub trait TokenIteratorState: Clone {}
+pub trait TokenIteratorData {}
 
 pub trait TokenIterator {
-    type State: TokenIteratorState;
-
     fn is_over(&self) -> bool;
     fn cur(&self) -> &Token;
     fn peek(&self, ahead: usize) -> Option<&Token>;
     fn advance(&mut self);
-    fn clone(&self) -> Self::State;
+    fn clone(&self) -> impl ParseCtx;
 }
 
 pub trait ParseCtx: TokenIterator {}

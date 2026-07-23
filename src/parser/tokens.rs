@@ -67,14 +67,14 @@ pub enum TokenData {
     Iden(String),
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct TokenMetaData {
     pub line: u32,
     pub st: u32,
     pub en: u32,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct Token {
     pub data: TokenData,
     pub m_data: TokenMetaData,

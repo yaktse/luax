@@ -24,12 +24,14 @@ pub struct SlurpFileReader {
 
 #[derive(Clone)]
 pub struct SlurpFileCtx {
-    data: Rc<SlurpFileReaderData>, // Reference to data, residing in SlurpFileReader
+    /// Reference to data, residing in `SlurpFileReader`
+    data: Rc<SlurpFileReaderData>,
     state: SlurpFileReaderState,
 }
 
 impl SlurpFileReader {
     pub fn new(src: &str) -> Self {
+        // TODO: Read a file here...
         let mut l = Lexer::new(src);
         Self {
             data: Rc::new(SlurpFileReaderData { tokens: l.get_all() }),
@@ -56,12 +58,12 @@ impl TokenIterator for SlurpFileCtx {
         self.data.tokens.get(self.state.i).unwrap()
     }
 
-    fn peek(&self, ahead: usize) -> Option<&Token> {
-        debug_assert!(ahead > 0);
-        if self.state.i + ahead >= self.data.tokens.len() {
+    fn peek(&self, jmp_by: usize) -> Option<&Token> {
+        debug_assert!(jmp_by > 0);
+        if self.state.i + jmp_by >= self.data.tokens.len() {
             return None;
         }
-        return Some(self.data.tokens.get(self.state.i).unwrap());
+        return Some(self.data.tokens.get(self.state.i + jmp_by).unwrap());
     }
 
     fn is_over(&self) -> bool {

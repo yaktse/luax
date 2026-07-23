@@ -6,29 +6,6 @@ use crate::parser::rules::binexp;
 pub struct PrimaryExp;
 struct UnaryExp;
 
-/// # With Left Recursion
-///
-/// Grammar rule for 'prefixexp' is bad form to parse with recursive descent parser as it contains left recursion (indirect, or non-immediate).
-/// All rules relevant for removing left-recursion listed below.
-///
-/// ```text
-///     var ::=  Name | prefixexp ‘[’ exp ‘]’ | prefixexp ‘.’ Name 
-///     prefixexp ::= var | functioncall | ‘(’ exp ‘)’
-///     functioncall ::=  prefixexp args | prefixexp ‘:’ Name args 
-/// ```
-///
-/// # Left recursion eliminated (for top-down parser)
-///
-/// ```text
-///     prefixexp ::= Name prefixexp2 | '(' exp ')' | functioncall
-///     prefixexp2 ::=    '[' exp ']' prefixexp2
-///                     | ‘.’ Name prefixexp2
-///                     | ':' Name args prefixexp2
-///                     | args prefixexp2
-///                     | EPSILON_MOVE                  NOTE: Empty string, not related to ebnf format
-/// ```
-pub struct PrefixExp;
-
 pub struct Exp;
 pub struct Var;
 
@@ -93,16 +70,3 @@ impl UnaryExp {
 impl Exp {
 }
 
-impl PrefixExp {
-    // pub fn parse(&self, ctx: &mut Parser) -> Box<Ast> {
-
-    // }
-
-    pub fn ok_start(&self, ctx: &mut impl ParseCtx) -> bool {
-        match ctx.cur().data {
-            TokenData::Symbol(SymbolKind::Lparen)
-                | TokenData::Iden(_) => true,
-            _ => false, // check with prefixexp2
-        }
-    }
-}
